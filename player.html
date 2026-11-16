@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavy – Player</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo"><img src="logo.svg" alt="" width="40" height="40">Wavy</div>
+    <h3>Browse</h3>
+    <button class="nav on" data-view="discover"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L21 21"/><circle cx="10" cy="10" r="3"/></svg>Discover</button>
+    <button class="nav" data-view="genre"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h7V3z"/></svg>Genre</button>
+    <button class="nav" data-view="charts"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17v-5a8 8 0 0 1 16 0v5"/><rect x="3" y="13" width="4" height="8" rx="1.5" fill="currentColor"/><rect x="17" y="13" width="4" height="8" rx="1.5" fill="currentColor"/></svg>Top charts</button>
+    <button class="nav" data-view="podcast"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>Podcast</button>
+    <div class="sp"></div>
+    <h3>Library</h3>
+    <button class="nav" data-view="fav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3l1.2-6.3L3 9.6l6.3-.8z"/></svg>Favourites</button>
+    <button class="nav" data-view="playlist"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm4 9v7l5-3.5z" fill-rule="evenodd"/></svg>Playlist</button>
+    <div class="sp"></div>
+    <label class="add">Add songs<input id="file" type="file" accept="audio/*" multiple></label>
+    <button class="out" id="logout">Log out</button>
+  </aside>
+
+  <main>
+    <div class="mob"><button class="on" data-view="discover">Discover</button><button data-view="fav">Favourites</button><label class="add" style="margin:0;padding:8px 14px">Add<input id="file2" type="file" accept="audio/*" multiple></label><button id="logout2">Log out</button></div>
+    <section class="hero">
+      <input class="search" id="search" type="search" placeholder="search" aria-label="Search songs or artists">
+      <div class="hero-t">
+        <h1 id="heroT">WHAT’S NEW?</h1>
+        <p id="heroP">Your songs, your favorites, one simple player. Search, save the ones you love and keep the music going.</p>
+      </div>
+      <button class="start" id="start">START</button>
+    </section>
+
+    <section class="sec">
+      <h2 id="stripT">Top album</h2>
+      <div class="car">
+        <button class="arr" id="left" aria-label="Scroll left"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <div class="strip" id="strip"></div>
+        <button class="arr" id="right" aria-label="Scroll right"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
+    </section>
+
+    <section class="cols">
+      <div><h2>Latest album</h2><div id="listA"></div></div>
+      <div><h2>Latest singles</h2><div id="listB"></div></div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <div class="now-i"><div class="disc" id="fDisc">♪</div><div><small id="fSub">Ready to play</small><b id="pTitle">Nothing playing</b></div></div>
+    <div class="mid">
+      <div class="btns">
+        <button class="ic soft" id="shuf" aria-label="Shuffle">⇄</button>
+        <button class="ic" id="prev" aria-label="Previous"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="play" id="play" aria-label="Play or pause"></button>
+        <button class="ic" id="next" aria-label="Next"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <button class="ic soft" id="rep" aria-label="Repeat">↻</button>
+      </div>
+      <div class="bar"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="100" value="0" aria-label="Seek"><span id="dur">0:00</span></div>
+    </div>
+    <div class="vol"><span>Vol</span><input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume"></div>
+  </footer>
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+// ---------- Data ----------
+// Notes are MIDI numbers (0 = rest). Each demo song is synthesized into a WAV file in memory.
+const tracks = [
+  {title:"Midnight Drive", artist:"Wavy Lab", hue:262, bpm:96,  wave:"tri",    notes:[57,0,60,64,69,0,64,60,55,0,59,62,67,0,62,59]},
+  {title:"Sunrise Loop",   artist:"Wavy Lab", hue:28,  bpm:112, wave:"sine",   notes:[60,64,67,72,67,64,60,64,62,65,69,74,69,65,62,65]},
+  {title:"Rabat Nights",   artist:"Wavy Lab", hue:200, bpm:84,  wave:"sine",   notes:[62,0,65,0,69,0,65,0,60,0,64,0,67,0,64,0]},
+  {title:"Pixel Dreams",   artist:"Wavy Lab", hue:140, bpm:128, wave:"square", notes:[72,0,72,76,0,79,0,76,71,0,71,74,0,77,0,74]},
+  {title:"Chill Waves",    artist:"Wavy Lab", hue:320, bpm:72,  wave:"sine",   notes:[64,67,71,67,62,66,69,66,60,64,67,64,59,62,66,62]},
+  {title:"Golden Hour",    artist:"Wavy Lab", hue:48,  bpm:104, wave:"tri",    notes:[65,69,72,0,70,74,77,0,67,70,74,0,64,67,72,0]}
+];
+const SR = 22050, SECONDS = 24;
+const urlCache = new Map();
+
+// ---------- Synth: turns a note pattern into a WAV blob URL ----------
+function synth(t){
+  if(t.src) return t.src;
+  if(urlCache.has(t)) return urlCache.get(t);
+  const step = 60 / t.bpm / 2, steps = Math.floor(SECONDS / step);
+  const len = Math.floor(steps * step * SR), data = new Int16Array(len);
+  const osc = (ph, w) => w === "square" ? (Math.sin(ph) > 0 ? .35 : -.35) : w === "tri" ? Math.asin(Math.sin(ph)) * .64 : Math.sin(ph);
+  for(let i = 0; i < steps; i++){
+    const m = t.notes[i % t.notes.length], s0 = Math.floor(i * step * SR), sl = Math.floor(step * SR * 1.6);
+    if(m){
+      const f = 440 * Math.pow(2, (m - 69) / 12);
+      for(let j = 0; j < sl && s0 + j < len; j++){
+        const x = j / SR, env = Math.min(1, x * 80) * Math.exp(-x * 3);
+        data[s0 + j] += osc(2 * Math.PI * f * x, t.wave) * env * 9000;
+      }
+    }
+    if(i % 4 === 0){ // soft bass note every 4 steps
+      const root = (t.notes.find(n => n) || 60) - 24, f = 440 * Math.pow(2, (root - 69) / 12);
+      for(let j = 0; j < Math.floor(step * SR * 3.6) && s0 + j < len; j++){
+        const x = j / SR;
+        data[s0 + j] += Math.sin(2 * Math.PI * f * x) * Math.exp(-x * 1.2) * 5000;
+      }
+    }
+  }
+  const buf = new ArrayBuffer(44 + len * 2), v = new DataView(buf);
+  const str = (o, s) => [...s].forEach((c, k) => v.setUint8(o + k, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + len * 2, true); str(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, "data"); v.setUint32(40, len * 2, true);
+  new Int16Array(buf, 44).set(data);
+  const url = URL.createObjectURL(new Blob([buf], {type:"audio/wav"}));
+  urlCache.set(t, url);
+  return url;
+}
+
+// ---------- State ----------
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+let view = "discover", query = "", current = null, queue = [], shuffle = false, repeat = false;
+const liked = new Set();
+let user = null;
+
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+const coverCSS = t => `background:linear-gradient(135deg,hsl(${t.hue} 70% 55%),hsl(${(t.hue + 50) % 360} 70% 30%))`;
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PLAY = '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const PAUSE = '<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const SOON = {genre:"Genres are coming soon.", charts:"Top charts are coming soon.", podcast:"Podcasts are coming soon.", playlist:"Playlists are coming soon. For now, save songs with the heart."};
+
+function visible(){
+  if(SOON[view]) return [];
+  const q = query.trim().toLowerCase();
+  return tracks.filter(t => (view !== "fav" || liked.has(t)) && (!q || (t.title + " " + t.artist).toLowerCase().includes(q)));
+}
+
+// ---------- Render ----------
+const rowHTML = (t, i) => `
+  <div class="row ${t === current ? "now" : ""}" data-i="${tracks.indexOf(t)}">
+    <span class="n">${t === current && !audio.paused ? "▶" : String(i).padStart(2, "0")}</span>
+    <div class="cover" style="${coverCSS(t)}">${esc(t.title[0])}</div>
+    <div class="info"><div class="t">${esc(t.title)}</div><div class="a">${esc(t.artist)}</div></div>
+    <button class="like ${liked.has(t) ? "on" : ""}" data-like="${tracks.indexOf(t)}" aria-label="Like">${liked.has(t) ? "♥" : "♡"}</button>
+  </div>`;
+
+function render(){
+  const list = visible(), half = Math.ceil(list.length / 2);
+  const empty = SOON[view] || (view === "fav" ? "No favourites yet. Tap the heart on a song to save it here." : "No songs match your search. Try another word.");
+  $("strip").innerHTML = list.length ? list.map(t => `<div class="alb ${t === current ? "now" : ""}" style="${coverCSS(t)}" data-i="${tracks.indexOf(t)}" role="button" tabindex="0" aria-label="Play ${esc(t.title)}">${esc(t.title[0])}<small>${esc(t.title)}</small></div>`).join("") : `<p class="empty">${empty}</p>`;
+  $("listA").innerHTML = list.slice(0, half).map((t, i) => rowHTML(t, i)).join("");
+  $("listB").innerHTML = list.slice(half).map((t, i) => rowHTML(t, i)).join("");
+  $("stripT").textContent = view === "fav" ? "Favourites" : (query ? "Search results" : "Top album");
+  $("heroT").textContent = user && !user.guest ? "HI, " + user.name.toUpperCase() : "WHAT’S NEW?";
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  $("play").innerHTML = audio.paused ? PLAY : PAUSE;
+  document.body.classList.toggle("playing", !audio.paused);
+  if(current){
+    $("pTitle").textContent = current.title;
+    $("fSub").textContent = current.artist + (audio.paused ? " is paused" : " is online");
+    $("fDisc").textContent = current.title[0];
+    document.body.style.setProperty("--h", current.hue);
+  }
+}
+
+// ---------- Player ----------
+function playTrack(t, newQueue){
+  if(newQueue) queue = newQueue;
+  current = t; audio.src = synth(t);
+  audio.play().catch(() => {}); render();
+}
+function step(dir){
+  if(!current){ const l = visible(); if(l.length) playTrack(l[0], l); return; }
+  const q = queue.length ? queue : tracks;
+  let i = q.indexOf(current);
+  if(shuffle && dir > 0 && q.length > 1){ let r; do { r = Math.floor(Math.random() * q.length); } while(r === i); i = r; }
+  else i = (i + dir + q.length) % q.length;
+  playTrack(q[i]);
+}
+function toggle(){
+  if(!current){ step(1); return; }
+  audio.paused ? audio.play() : audio.pause();
+}
+
+function onPick(e){
+  const lk = e.target.closest("[data-like]");
+  if(lk){ const t = tracks[+lk.dataset.like]; liked.has(t) ? liked.delete(t) : liked.add(t); render();
+    fetch("/api/likes", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({track:t.title, liked:liked.has(t)})}); // save in the database
+    return; }
+  const el = e.target.closest("[data-i]");
+  if(el){ const t = tracks[+el.dataset.i]; t === current ? toggle() : playTrack(t, visible()); }
+}
+["listA", "listB", "strip"].forEach(id => $(id).addEventListener("click", onPick));
+$("strip").addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); onPick(e); } });
+$("left").onclick = () => $("strip").scrollBy({left: -320});
+$("right").onclick = () => $("strip").scrollBy({left: 320});
+$("start").onclick = () => { const l = visible(); if(l.length) playTrack(l[0], l); };
+$("play").onclick = toggle;
+$("next").onclick = () => step(1);
+$("prev").onclick = () => audio.currentTime > 3 ? (audio.currentTime = 0) : step(-1);
+$("shuf").onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle("on", shuffle); };
+$("rep").onclick = e => { repeat = !repeat; e.currentTarget.classList.toggle("on", repeat); };
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; render(); });
+$("search").oninput = e => { query = e.target.value; render(); };
+
+audio.onplay = audio.onpause = render;
+audio.onended = () => repeat ? (audio.currentTime = 0, audio.play()) : step(1);
+audio.ontimeupdate = () => {
+  const p = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
+  $("seek").value = p; $("seek").style.setProperty("--p", p + "%");
+  $("cur").textContent = fmt(audio.currentTime);
+};
+audio.onloadedmetadata = () => { $("dur").textContent = fmt(audio.duration); };
+$("seek").oninput = e => { if(audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+$("volume").oninput = e => { audio.volume = e.target.value / 100; e.target.style.setProperty("--p", e.target.value + "%"); };
+$("volume").dispatchEvent(new Event("input"));
+
+// Add your own audio files
+function addFiles(e){
+  [...e.target.files].forEach(f => tracks.push({
+    title: f.name.replace(/\.[^.]+$/, ""), artist: "My upload",
+    hue: Math.floor(Math.random() * 360), src: URL.createObjectURL(f)
+  }));
+  e.target.value = ""; render();
+}
+$("file").onchange = addFiles;
+$("file2").onchange = addFiles;
+
+// Log out: the server removes the login cookie, then we go back to the first page
+const logout = () => fetch("/api/logout", {method:"POST"}).finally(() => { location.href = "index.html"; });
+$("logout").onclick = logout;
+$("logout2").onclick = logout;
+
+// Space bar = play / pause
+document.addEventListener("keydown", e => {
+  if(e.code === "Space" && !["INPUT","BUTTON"].includes(document.activeElement.tagName) && !document.activeElement.dataset.i){ e.preventDefault(); toggle(); }
+});
+
+// Load the logged-in user and their liked songs from the database
+fetch("/api/me").then(r => r.ok ? r.json() : Promise.reject())
+  .then(u => { user = u; return fetch("/api/likes"); })
+  .then(r => r.json())
+  .then(list => { tracks.forEach(x => { if (list.includes(x.title)) liked.add(x); }); render(); })
+  .catch(() => location.replace("login.html")); // not logged in: go to the login page
+render();
+</script>
+</body>
+</html>

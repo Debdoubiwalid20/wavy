@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavy – Log in</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div id="auth">
+  <div class="card">
+    <a class="back" href="index.html">Back</a>
+    <div class="logo"><img src="logo.svg" alt="" width="36" height="36">Wavy</div>
+    <p class="lead" id="lead">Log in to keep listening.</p>
+    <div class="pill" role="tablist">
+      <button type="button" class="tab on" id="tabIn" role="tab" aria-label="Log in"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg><span>Log in</span></button>
+      <button type="button" class="tab" id="tabUp" role="tab" aria-label="Sign up"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4 0-8 2-8 5v2h12v-2c0-1.700.6-3.200 1.700-4.300A11 11 0 0 0 10 14zm9-4v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg><span>Sign up</span></button>
+    </div>
+    <form id="authForm" novalidate>
+      <label class="field" id="nameWrap" hidden>Name<input id="aName" autocomplete="name"></label>
+      <label class="field">Email<input id="aEmail" type="email" autocomplete="email"></label>
+      <label class="field">Password<input id="aPass" type="password" autocomplete="current-password"></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="submit" id="submit">Log in</button>
+    </form>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+fetch("/api/me").then(r => { if (r.ok) location.replace("player.html"); }).catch(() => {}); // already logged in
+
+let mode = "in";
+function setMode(m){
+  mode = m;
+  $("tabIn").classList.toggle("on", m === "in");
+  $("tabUp").classList.toggle("on", m === "up");
+  $("tabIn").setAttribute("aria-selected", m === "in"); $("tabUp").setAttribute("aria-selected", m === "up");
+  $("nameWrap").hidden = m === "in";
+  $("submit").textContent = m === "in" ? "Log in" : "Create account";
+  $("lead").textContent = m === "in" ? "Log in to keep listening." : "Create a free account to start.";
+  $("aPass").autocomplete = m === "in" ? "current-password" : "new-password";
+  $("err").textContent = "";
+}
+async function send(url, body){
+  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "Something went wrong. Try again.");
+  return d;
+}
+$("tabIn").onclick = () => setMode("in");
+$("tabUp").onclick = () => setMode("up");
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  const err = m => { $("err").textContent = m; };
+  const name = $("aName").value.trim(), email = $("aEmail").value.trim().toLowerCase(), password = $("aPass").value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return err("Enter a valid email, like name@example.com.");
+  if (password.length < 6) return err("Password must have at least 6 characters.");
+  if (mode === "up" && !name) return err("Enter your name.");
+  $("submit").disabled = true;
+  try {
+    await send(mode === "up" ? "/api/signup" : "/api/login", {name, email, password});
+    location.href = "player.html";
+  } catch (ex) {
+    err(ex instanceof TypeError ? "Can't reach the server. Start it with: npm start" : ex.message);
+  }
+  $("submit").disabled = false;
+};
+if (location.hash === "#signup") setMode("up");
+</script>
+</body>
+</html>

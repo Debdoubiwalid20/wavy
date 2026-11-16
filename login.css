@@ -1,0 +1,31 @@
+/* Login screen: black page, glowing lime pill switcher */
+body{background:#1f1f1f}
+#auth{background:radial-gradient(ellipse at 50% 28%,#33220a 0,#1f1f1f 58%)}
+.card{background:none;border:0;box-shadow:none;max-width:400px;padding:0;text-align:center}
+.card .back{display:block;text-align:left;margin-bottom:26px}
+.card .logo{justify-content:center;padding:0 0 8px}
+.lead{margin-bottom:26px}
+
+.pill{display:flex;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 30px;padding:8px;border-radius:999px;
+ background:linear-gradient(180deg,#151518,#0e0e10);border:1px solid #ffffff14;box-shadow:0 20px 40px -20px #000,inset 0 1px 0 #ffffff0d}
+.tab{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;width:56px;border-radius:999px;color:#9a9a9a;font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;position:relative;
+ background:#18181b;box-shadow:inset 0 0 0 1px #ffffff0f,inset 0 0 0 7px #101012,inset 0 0 0 8px #ffffff0a;
+ transition:width .5s cubic-bezier(.65,0,.25,1),background .4s,color .3s,box-shadow .5s}
+.tab span{max-width:0;opacity:0;overflow:hidden;transition:max-width .5s cubic-bezier(.65,0,.25,1),opacity .3s}
+.tab svg{flex:none}
+.tab:not(.on):hover{color:#fff}
+.tab.on{width:150px;color:#1a0f00;
+ background:radial-gradient(ellipse at 25% 15%,#ffe2a8 0,transparent 55%),radial-gradient(ellipse at 75% 90%,#e8820a 0,transparent 60%),#ffc060;
+ box-shadow:0 0 38px -2px #f0930d99,0 10px 30px -6px #f0930d88,inset 0 1px 0 #fff9}
+.tab.on span{max-width:100px;opacity:1}
+
+.field{text-align:left}
+.field input{background:#101012;border-color:#ffffff14;transition:border-color .2s,box-shadow .2s}
+.field input:focus{outline:0;border-color:#f0930d;box-shadow:0 0 0 3px #f0930d33}
+.submit{margin-top:4px;color:#1a0f00;font-size:16px;
+ background:radial-gradient(ellipse at 25% 15%,#ffe2a8 0,transparent 55%),radial-gradient(ellipse at 75% 90%,#e8820a 0,transparent 60%),#ffc060;
+ box-shadow:0 0 34px -4px #f0930d88,inset 0 1px 0 #fff9;transition:filter .2s,transform .2s}
+.submit:hover{filter:brightness(1.08)}
+.submit:active{transform:scale(.98)}
+.submit:disabled{opacity:.6;cursor:wait}
+:root{--accent:#f0930d;--accent2:#ffb347;--glow:rgba(240,147,13,.45);--bg:#1f1f1f;--panel:#2a2a2a;--line:#3a3a3a}

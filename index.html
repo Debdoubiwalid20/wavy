@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavy – Music for you</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="ghost" aria-hidden="true">Wavy</div>
+  <div class="ring" aria-hidden="true"></div>
+  <i class="bar" style="left:0;top:150px;width:140px" aria-hidden="true"></i>
+  <i class="bar o" style="left:0;top:178px;width:76px" aria-hidden="true"></i>
+  <i class="bar" style="left:88px;top:178px;width:30px" aria-hidden="true"></i>
+  <i class="bar" style="right:0;top:240px;width:170px" aria-hidden="true"></i>
+  <i class="bar o" style="right:60px;top:276px;width:78px" aria-hidden="true"></i>
+  <i class="bar" style="right:0;top:276px;width:50px" aria-hidden="true"></i>
+
+  <nav>
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="40" height="40">Wavy</a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="login.html#signup">Sign up</a>
+      <a class="login" id="loginBtn" href="login.html">Login</a>
+    </div>
+  </nav>
+
+  <section class="stage" aria-live="polite">
+    <div class="disc-w"><div class="disc" id="disc"></div></div>
+    <h1 id="title">Midnight Drive</h1>
+    <p class="sub" id="sub">Wavy Lab</p>
+    <a class="buy" id="startBtn" href="login.html">Listen now
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
+  </section>
+
+  <div class="dots" id="dots" role="tablist" aria-label="Featured songs"></div>
+  <div class="arrows">
+    <button id="prev" aria-label="Previous song"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+    <button id="next" aria-label="Next song"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="count"><b id="num">1</b>/3</div>
+</div>
+<script>
+const slides = [
+  {title:"Midnight Drive", sub:"Wavy Lab · Single", hue:30},
+  {title:"Sunrise Loop",   sub:"Wavy Lab · Single", hue:350},
+  {title:"Rabat Nights",   sub:"Wavy Lab · Single", hue:210}
+];
+const $ = id => document.getElementById(id);
+let i = 0, busy = false;
+$("dots").innerHTML = slides.map((s, k) => `<button role="tab" aria-label="${s.title}" data-k="${k}"></button>`).join("");
+function show(k){
+  if(busy || k === i) return;
+  busy = true; $("frame").classList.add("fade");
+  setTimeout(() => {
+    i = (k + slides.length) % slides.length;
+    const s = slides[i];
+    $("title").textContent = s.title; $("sub").textContent = s.sub; $("num").textContent = i + 1;
+    $("frame").style.setProperty("--h", s.hue);
+    [...$("dots").children].forEach((d, n) => d.classList.toggle("on", n === i));
+    $("frame").classList.remove("fade"); busy = false;
+  }, 300);
+}
+$("prev").onclick = () => show(i - 1);
+$("next").onclick = () => show(i + 1);
+$("dots").onclick = e => { const b = e.target.closest("[data-k]"); if(b) show(+b.dataset.k); };
+$("dots").children[0].classList.add("on");
+
+// If the person is already logged in, the buttons open the player directly.
+fetch("/api/me").then(r => {
+  if (!r.ok) return;
+  $("loginBtn").href = "player.html"; $("loginBtn").textContent = "Open";
+  $("startBtn").href = "player.html";
+}).catch(() => {});
+</script>
+</body>
+</html>
